@@ -1,4 +1,4 @@
-.freelink-header {    /*NAVBAR COMPARTIDO - FREELINK */
+.freelink-header {    /*navbar compartido */
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -19,8 +19,7 @@
     border-bottom: 1px solid #e8e4f1;
 }
 
-/* Logo */
-
+/* logo */
 .freelink-header .logo {
     flex-shrink: 0;
 
@@ -35,7 +34,7 @@
     color: #6c49d8;
 }
 
-/* Enlaces de navegación */
+/*enlaces de navegacion */
 
 .freelink-nav {
     display: flex;
@@ -60,7 +59,7 @@
     color: #6c49d8;
 }
 
-/* Perfil del usuario */
+/*perfil del usuario */
 
 .profile-mini {
     display: flex;
@@ -145,10 +144,7 @@
     display: none !important;
 }
 
-/* ========================================
-   FOOTER COMPARTIDO - FREELINK
-======================================== */
-
+/* footer compartido*/
 .freelink-footer {
     width: 100%;
 
@@ -218,10 +214,7 @@
     color: white;
 }
 
-/* ========================================
-   DISEÑO RESPONSIVO
-======================================== */
-
+/*diseño responsivo*/
 @media (max-width: 850px) {
 
     .freelink-header {

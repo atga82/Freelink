@@ -33,14 +33,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         )
     ]);
 
-    //actualizar el año del footer
+    //actualizamos el año del footer
     const footerYear = document.getElementById('footerYear');
 
     if (footerYear) {
         footerYear.textContent = new Date().getFullYear();
     }
 
-    //marcar el enlace de la página actual
+    // enlace de la página actual
     const paginaActual = window.location.pathname
         .split('/')
         .pop();
@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     });
 
-    //consultar la sesion php
+    //consultamos la sesion php
     try {
 
         const respuesta = await fetch('../php/verificar_sesion.php', {
@@ -136,9 +136,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
     } catch (error) {
-
         console.error('Error al consultar la sesión:', error);
-
     }
 
 });

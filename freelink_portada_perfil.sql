@@ -1,4 +1,4 @@
--- Migración aditiva para portada de perfil. No elimina datos existentes.
+
 USE freelink_db;
 
 ALTER TABLE USUARIOS

@@ -148,8 +148,6 @@
     margin-top: 0;
 }
 
-
-
 /* Valoración persistente de publicaciones */
 .rating-row {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 16px;border-top:1px solid #eee;font-size:.9rem;}
 .rating-stars {display:inline-flex;gap:5px;}

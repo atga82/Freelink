@@ -1,5 +1,3 @@
--- Migración segura sobre una base freelink_db EXISTENTE (no elimina tablas).
--- Ejecutar UNA SOLA VEZ en MySQL Workbench. Para instalaciones nuevas usar freelink_db.sql.
 USE freelink_db;
 CREATE TABLE IF NOT EXISTS COMENTARIOS (
  id_comentario INT AUTO_INCREMENT PRIMARY KEY COMMENT 'PK autogenerada',

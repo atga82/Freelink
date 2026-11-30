@@ -4,7 +4,6 @@ header("Content-Type: application/json; charset=utf-8");
 require_once __DIR__ . "/sesion.php";
 require_once __DIR__ . "/conexion.php";
 
-// Comprobar que el usuario inició sesión.
 if (!isset($_SESSION['user_id'])) {
     http_response_code(401);
 
@@ -16,8 +15,6 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 try {
-
-    // Consultar únicamente las publicaciones del usuario actual.
     $sql = "CALL sp_listar_publicaciones_usuario(?)";
 
     $stmt = $conexion->prepare($sql);

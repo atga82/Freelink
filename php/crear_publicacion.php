@@ -24,11 +24,11 @@ function regresarConError($mensaje) {
     </html>';
     exit;
 }
-// Verificar que el usuario haya iniciado sesión.
+// Verificamos que el usuario haya iniciado sesion
 if (!isset($_SESSION["user_id"]) || (int) $_SESSION["user_id"] <= 0) {
     regresarConError("Debes iniciar sesión para crear una publicación.");
 }
-// Obtener el ID del usuario que inició sesión.
+
 $idUsuario = (int) $_SESSION["user_id"];
 
 $tipo = $_POST["tipo_contenido"] ?? "";
@@ -81,7 +81,7 @@ if ($hayArchivo) {
         regresarConError("Ocurrió un error al cargar el archivo. Código: " . $archivo["error"]);
     }
 
-    // Límite de 50 MiB por archivo
+
     $limiteBytes = 50 * 1024 * 1024;
 
     if ($archivo["size"] <= 0 || $archivo["size"] > $limiteBytes) {
@@ -134,7 +134,6 @@ if ($hayArchivo) {
 }
 
 try {
-    // Una única llamada al procedimiento. MySQL valida la categoría y guarda el BLOB.
     $stmt = $conexion->prepare("CALL sp_crear_publicacion(?, ?, ?, ?, ?, ?, ?, ?)");
 
     $datoBinario = null;
@@ -161,7 +160,7 @@ try {
     exit;
 
 } catch (Throwable $e) {
-    // SIGNAL SQLSTATE '45000': errores de validación controlados por MySQL.
+
     if ($e instanceof mysqli_sql_exception && (int) $e->getCode() === 1644) {
         regresarConError($e->getMessage());
     }

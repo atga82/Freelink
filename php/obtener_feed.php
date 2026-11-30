@@ -4,7 +4,7 @@ header("Content-Type: application/json; charset=utf-8");
 require_once __DIR__ . "/sesion.php";
 require_once __DIR__ . "/conexion.php";
 
-// Comprobar que el usuario inició sesión.
+// Comprobamos que el usuario inicio sesion
 if (!isset($_SESSION['user_id'])) {
     http_response_code(401);
 
@@ -17,7 +17,6 @@ if (!isset($_SESSION['user_id'])) {
 
 try {
 
-    // Consultar las publicaciones de todos los usuarios.
     $stmt = $conexion->prepare("CALL sp_listar_feed(?)");
     $idUsuarioActual = (int) $_SESSION['user_id'];
     $stmt->bind_param("i", $idUsuarioActual);

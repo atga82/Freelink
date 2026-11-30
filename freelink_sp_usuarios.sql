@@ -1,9 +1,6 @@
 USE freelink_db;
 
 DELIMITER //
--- =====================================================
--- 1. AUTENTICAR USUARIO
--- =====================================================
 
 DROP PROCEDURE IF EXISTS sp_autenticar_usuario//
 
@@ -23,11 +20,6 @@ BEGIN
     LIMIT 1;
 END//
 
-
--- =====================================================
--- 2. REGISTRAR USUARIO
--- =====================================================
-
 DROP PROCEDURE IF EXISTS sp_registrar_usuario//
 
 CREATE PROCEDURE sp_registrar_usuario(
@@ -38,7 +30,7 @@ CREATE PROCEDURE sp_registrar_usuario(
     IN p_biografia TEXT
 )
 BEGIN
-    -- Validar tipo de usuario.
+    
     IF p_tipo_usuario NOT IN ('vendedor_cliente', 'cliente') THEN
         SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'TIPO_USUARIO_INVALIDO';
@@ -54,7 +46,7 @@ BEGIN
         SET MESSAGE_TEXT = 'CORREO_YA_REGISTRADO';
     END IF;
 
-    -- Registrar usuario.
+   
     INSERT INTO USUARIOS (
         nombre,
         correo,
@@ -78,11 +70,6 @@ BEGIN
     SELECT LAST_INSERT_ID() AS id_usuario;
 END//
 
-
--- =====================================================
--- 3. GUARDAR INTERÉS DE USUARIO
--- =====================================================
-
 DROP PROCEDURE IF EXISTS sp_guardar_interes_usuario//
 
 CREATE PROCEDURE sp_guardar_interes_usuario(
@@ -100,11 +87,6 @@ BEGIN
     );
 END//
 
-
--- =====================================================
--- 4. OBTENER INTERESES DE USUARIO
--- =====================================================
-
 DROP PROCEDURE IF EXISTS sp_obtener_intereses_usuario//
 
 CREATE PROCEDURE sp_obtener_intereses_usuario(
@@ -118,11 +100,6 @@ BEGIN
     ORDER BY interes ASC;
 END//
 
-
--- =====================================================
--- 5. ACTUALIZAR PERFIL SIN CAMBIAR FOTOGRAFÍA
--- =====================================================
-
 DROP PROCEDURE IF EXISTS sp_actualizar_perfil//
 
 CREATE PROCEDURE sp_actualizar_perfil(
@@ -131,7 +108,6 @@ CREATE PROCEDURE sp_actualizar_perfil(
     IN p_biografia TEXT
 )
 BEGIN
-    -- Comprobar que el usuario exista y esté activo.
     IF NOT EXISTS (
         SELECT 1
         FROM USUARIOS
@@ -150,11 +126,6 @@ BEGIN
       AND estado = 'activo';
 END//
 
-
--- =====================================================
--- 6. ACTUALIZAR PERFIL CON FOTOGRAFÍA
--- =====================================================
-
 DROP PROCEDURE IF EXISTS sp_actualizar_perfil_con_foto//
 
 CREATE PROCEDURE sp_actualizar_perfil_con_foto(
@@ -164,7 +135,7 @@ CREATE PROCEDURE sp_actualizar_perfil_con_foto(
     IN p_foto MEDIUMBLOB
 )
 BEGIN
-    -- Comprobar que el usuario exista y esté activo.
+
     IF NOT EXISTS (
         SELECT 1
         FROM USUARIOS
@@ -183,11 +154,6 @@ BEGIN
     WHERE id_usuario = p_id_usuario
       AND estado = 'activo';
 END//
-
-
--- =====================================================
--- 7. CONSULTAR PERFIL COMPLETO
--- =====================================================
 
 DROP PROCEDURE IF EXISTS sp_obtener_perfil_completo//
 
@@ -208,11 +174,6 @@ BEGIN
       AND estado = 'activo'
     LIMIT 1;
 END//
-
-
--- =====================================================
--- 8. OBTENER FOTOGRAFÍA DE PERFIL
--- =====================================================
 
 DROP PROCEDURE IF EXISTS sp_obtener_foto_perfil//
 

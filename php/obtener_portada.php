@@ -7,7 +7,6 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 try {
-    // Solo mostrar la portada de la persona autenticada.
     $idUsuario = (int) $_SESSION['user_id'];
     $stmt = $conexion->prepare('CALL sp_obtener_portada_usuario(?)');
     $stmt->bind_param('i', $idUsuario);

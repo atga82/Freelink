@@ -23,8 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!formulario) return;
 
-    // Mostrar y ocultar contraseña
-
+    // para mostrar y oculta contraseña
     const togglePassword = document.getElementById('toggleRegisterPassword');
 
     if (togglePassword) {
@@ -192,7 +191,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 : 'Sin intereses seleccionados';
     }
 
-    // Mostrar mensajes
+    // mostramos mensajes
 
     function mostrarMensaje(texto, tipo = 'danger') {
 
@@ -200,7 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
         mensajeRegistro.textContent = texto;
     }
 
-    // Botones de navegacion
+    // los botones de navegacion
 
     document.getElementById('nextStep1').addEventListener('click', () => {
 
@@ -223,7 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     });
 
-    // Validar mdoficar campos
+    // validamos el modifcar campos
 
     [nombre, correo, password, confirmarPassword].forEach(input => {
 
@@ -269,8 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     });
 
-    // Enviar codigo a php
-
+    // enviamso el codigo a php
     formulario.addEventListener('submit', async (event) => {
 
         event.preventDefault();

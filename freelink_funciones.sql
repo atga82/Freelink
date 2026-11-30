@@ -1,5 +1,3 @@
--- FreeLink: dos funciones de consulta para métricas de publicaciones
--- Ejecutar después de crear las tablas. No modifica datos.
 USE freelink_db;
 DELIMITER $$
 DROP FUNCTION IF EXISTS fn_promedio_estrellas$$

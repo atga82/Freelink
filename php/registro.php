@@ -14,7 +14,6 @@ function responder($exito, $mensaje, $codigo = 200) {
     exit;
 }
 
-// Liberar todos los resultados pendientes de un CALL.
 function limpiarResultados($stmt) {
 
     while ($stmt->more_results()) {
@@ -35,7 +34,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     responder(false, 'Método no permitido.', 405);
 }
 
-// Recibir datos del formulario.
 $nombre = trim($_POST['nombre'] ?? '');
 $correo = trim($_POST['correo'] ?? '');
 $password = $_POST['password'] ?? '';
@@ -43,7 +41,7 @@ $tipoUsuario = $_POST['tipo_usuario'] ?? '';
 
 $intereses = $_POST['intereses'] ?? [];
 
-// Validar campos obligatorios.
+// Validamos los campos 
 if ($nombre === '' || $correo === '' || $password === '') {
     responder(false, 'Completa todos los campos obligatorios.', 400);
 }
@@ -60,7 +58,6 @@ if (mb_strlen($nombre) > 100) {
     responder(false, 'El nombre es demasiado largo.', 400);
 }
 
-// Validar tipo de usuario.
 $tiposPermitidos = [
     'vendedor_cliente',
     'cliente'
@@ -70,7 +67,6 @@ if (!in_array($tipoUsuario, $tiposPermitidos, true)) {
     responder(false, 'Selecciona un tipo de cuenta válido.', 400);
 }
 
-// Validar intereses.
 $interesesPermitidos = [
     'diseno',
     'programacion',
@@ -98,25 +94,20 @@ foreach ($intereses as $interes) {
     }
 }
 
-// Generar hash seguro.
 $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
 $transaccionIniciada = false;
 
 try {
 
-    // Iniciar transacción.
     $conexion->begin_transaction();
     $transaccionIniciada = true;
 
-    // 1. REGISTRAR USUARIO
 
     $sql = "CALL sp_registrar_usuario(?, ?, ?, ?, ?)";
 
     $stmt = $conexion->prepare($sql);
 
-    // El procedimiento recibe cinco parámetros.
-    // La biografía se registra inicialmente como NULL.
     $biografia = null;
 
     $stmt->bind_param(
@@ -130,14 +121,12 @@ try {
 
     $stmt->execute();
 
-    // Recuperar el ID devuelto por el procedimiento.
     $resultado = $stmt->get_result();
 
     $fila = $resultado->fetch_assoc();
 
     $resultado->free();
 
-    // Limpiar posibles resultados adicionales del CALL.
     limpiarResultados($stmt);
 
     $stmt->close();
@@ -150,7 +139,6 @@ try {
 
     $idUsuario = (int) $fila['id_usuario'];
 
-    // 2. GUARDAR INTERESES DEL USUARIO
 
     if (!empty($intereses)) {
 
@@ -168,14 +156,11 @@ try {
 
             $stmtIntereses->execute();
 
-            // Limpiar resultados de cada CALL.
             limpiarResultados($stmtIntereses);
         }
 
         $stmtIntereses->close();
     }
-
-    // 3. CONFIRMAR TRANSACCIÓN
 
     $conexion->commit();
     $transaccionIniciada = false;
@@ -187,13 +172,12 @@ try {
 
 } catch (mysqli_sql_exception $e) {
 
-    // Deshacer el registro si ocurrió un error.
+    // Deshacemos el registro si ocurrió un error.
     if ($transaccionIniciada) {
         $conexion->rollback();
         $transaccionIniciada = false;
     }
 
-    // Identificar el error controlado del procedimiento.
     if (strpos($e->getMessage(), 'CORREO_YA_REGISTRADO') !== false) {
         responder(
             false,

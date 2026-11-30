@@ -1,5 +1,3 @@
--- FreeLink: validación de comentarios y puntuaciones.
--- Estos triggers no borran ni alteran publicaciones existentes.
 USE freelink_db;
 DELIMITER $$
 DROP TRIGGER IF EXISTS trg_validar_comentario_nuevo$$

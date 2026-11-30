@@ -2,7 +2,6 @@
 
 ## Tablas y uso real del backend
 | Tabla | Estado | Evidencia |
-|---|---|---|
 | USUARIOS | En uso | login, registro, perfil, foto |
 | CATEGORIAS | En uso | crear publicación, feed |
 | PUBLICACIONES | En uso | crear, listar, multimedia |
@@ -23,9 +22,8 @@ No borrar PRODUCTOS, SERVICIOS ni MENSAJES antes de decidir si formarán parte d
 - php/obtener_feed.php: usa SP para traer totales de comentarios y valoraciones.
 - js/feed.js y css/feed.css: interfaz y carga/guardado de interacciones.
 
-## Rúbrica: evaluación honesta
+## Rúbrica:
 | Criterio | Estado observado |
-|---|---|
 | Página inicial, publicaciones y usuarios | Existe implementación; falta prueba completa en navegador |
 | Contraseña | Se exige mínimo 8 caracteres y se guarda hash; revisar reglas más fuertes |
 | Multimedia BLOB para imágenes | Implementado con MEDIUMBLOB/LONGBLOB |

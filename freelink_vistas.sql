@@ -1,5 +1,3 @@
--- FreeLink: ocho vistas de consulta y reportes sin exponer campos BLOB ni contraseñas
--- Ejecutar después de freelink_funciones.sql.
 USE freelink_db;
 DELIMITER $$
 CREATE OR REPLACE SQL SECURITY INVOKER VIEW vw_publicaciones_feed AS

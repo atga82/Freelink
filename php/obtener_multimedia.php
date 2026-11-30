@@ -5,13 +5,11 @@ ini_set('display_errors', '0');
 
 require_once __DIR__ . '/sesion.php';
 
-// Comprobar que el usuario inició sesión.
 if (!isset($_SESSION['user_id'])) {
     http_response_code(401);
     exit('Debes iniciar sesión para consultar este archivo.');
 }
 
-// Comprobar que se recibió el ID.
 if (!isset($_GET['id']) || !ctype_digit($_GET['id'])) {
     http_response_code(400);
     exit('ID de publicación no válido.');

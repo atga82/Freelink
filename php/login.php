@@ -28,21 +28,21 @@ if ($correo === '' || $password === '') {
 
 try {
 
-    // Llamar al procedimiento almacenado de autenticación.
+    
     $sql = "CALL sp_autenticar_usuario(?)";
 
     $stmt = $conexion->prepare($sql);
     $stmt->bind_param("s", $correo);
     $stmt->execute();
 
-    // Obtener el usuario devuelto por el procedimiento.
+    // Obtenemos el usuario 
     $resultado = $stmt->get_result();
     $usuario = $resultado->fetch_assoc();
 
-    // Liberar el resultado principal.
+    
     $resultado->free();
 
-    // Consumir posibles resultados adicionales del CALL.
+    //  posibles resultados  CALL.
     while ($stmt->more_results()) {
 
         if (!$stmt->next_result()) {
@@ -58,7 +58,7 @@ try {
 
     $stmt->close();
 
-    // Verificar que el usuario exista y que su contraseña sea correcta.
+    // Verificamos que el usuario exista 
     if (
         !$usuario ||
         !password_verify($password, $usuario['password_hash'])
@@ -66,12 +66,12 @@ try {
         responder(false, 'Correo o contraseña incorrectos.', 401);
     }
 
-    // Verificar que la cuenta esté activa.
+    // Verificamos que la cuenta este activa
     if ($usuario['estado'] !== 'activo') {
         responder(false, 'Esta cuenta no se encuentra activa.', 403);
     }
 
-    // Evitar reutilización del identificador de sesión.
+    // Evitamos reutilización del identificador de sesion
     session_regenerate_id(true);
 
     $_SESSION['user_id'] = $usuario['id_usuario'];

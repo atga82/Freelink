@@ -4,7 +4,6 @@ header('Content-Type: application/json; charset=utf-8');
 require_once __DIR__ . '/sesion.php';
 require_once __DIR__ . '/conexion.php';
 
-// Responder en formato JSON.
 function responder($exito, $mensaje, $codigo = 200, $datos = []) {
     http_response_code($codigo);
 
@@ -16,7 +15,7 @@ function responder($exito, $mensaje, $codigo = 200, $datos = []) {
     exit;
 }
 
-// Liberar los resultados pendientes de un CALL.
+// Liberamos los resultados pendientes de un CALL
 function limpiarResultados($stmt) {
 
     while ($stmt->more_results()) {
@@ -33,17 +32,16 @@ function limpiarResultados($stmt) {
     }
 }
 
-// Verificar sesión.
+// Verificamos la sesion.
 if (!isset($_SESSION['user_id'])) {
     responder(false, 'Debes iniciar sesión.', 401);
 }
 
-// Verificar método.
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     responder(false, 'Método no permitido.', 405);
 }
 
-// Recibir datos.
 $nombre = trim($_POST['nombre'] ?? '');
 $biografia = trim($_POST['biografia'] ?? '');
 
@@ -64,7 +62,7 @@ try {
 
     $idUsuario = (int) $_SESSION['user_id'];
 
-    // Comprobar si se recibió una fotografía.
+    // Comprobamos si se recibio una foto
     $tieneFoto = isset($_FILES['foto_perfil']) &&
                  $_FILES['foto_perfil']['error'] !== UPLOAD_ERR_NO_FILE;
 
@@ -72,14 +70,14 @@ try {
 
         $archivo = $_FILES['foto_perfil'];
 
-        // Comprobar errores de carga.
+       
         if ($archivo['error'] !== UPLOAD_ERR_OK) {
             throw new RuntimeException(
                 'Ocurrió un error al recibir la imagen.'
             );
         }
 
-        // Límite de 5 MB.
+       
         $limite = 5 * 1024 * 1024;
 
         if ($archivo['size'] > $limite) {
@@ -88,7 +86,7 @@ try {
             );
         }
 
-        // Comprobar el tipo MIME real.
+        // Comprobar el  MIME 
         $finfo = new finfo(FILEINFO_MIME_TYPE);
         $mime = $finfo->file($archivo['tmp_name']);
 
@@ -104,14 +102,14 @@ try {
             );
         }
 
-        // Comprobar que sea una imagen válida.
+        // Comprobamos que sea una imagen valida
         if (getimagesize($archivo['tmp_name']) === false) {
             throw new RuntimeException(
                 'El archivo seleccionado no es una imagen válida.'
             );
         }
 
-        // Leer el contenido binario.
+    
         $contenidoFoto = file_get_contents($archivo['tmp_name']);
 
         if ($contenidoFoto === false) {
@@ -120,15 +118,11 @@ try {
             );
         }
 
-        // ==========================================
-        // ACTUALIZAR PERFIL CON FOTOGRAFÍA
-        // ==========================================
-
         $sql = "CALL sp_actualizar_perfil_con_foto(?, ?, ?, ?)";
 
         $stmt = $conexion->prepare($sql);
 
-        // Variable temporal para enviar el BLOB.
+        // Variable temporal 
         $fotoTemporal = '';
 
         $stmt->bind_param(
@@ -139,14 +133,10 @@ try {
             $fotoTemporal
         );
 
-        // Enviar el contenido binario al cuarto parámetro.
         $stmt->send_long_data(3, $contenidoFoto);
 
     } else {
 
-        // ==========================================
-        // ACTUALIZAR PERFIL SIN CAMBIAR FOTOGRAFÍA
-        // ==========================================
 
         $sql = "CALL sp_actualizar_perfil(?, ?, ?)";
 
@@ -160,15 +150,13 @@ try {
         );
     }
 
-    // Ejecutar procedimiento.
     $stmt->execute();
 
-    // Limpiar posibles resultados adicionales.
+
     limpiarResultados($stmt);
 
     $stmt->close();
 
-    // Actualizar nombre en la sesión.
     $_SESSION['nombre'] = $nombre;
 
     responder(
@@ -185,12 +173,10 @@ try {
 
 } catch (RuntimeException $error) {
 
-    // Errores de validación de la fotografía.
     responder(false, $error->getMessage(), 400);
 
 } catch (mysqli_sql_exception $error) {
 
-    // Identificar si el procedimiento no encontró al usuario.
     if (strpos($error->getMessage(), 'USUARIO_NO_ENCONTRADO') !== false) {
         responder(false, 'No se encontró el usuario.', 404);
     }

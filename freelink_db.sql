@@ -1,9 +1,3 @@
-
--- ============================================
--- FREELINK
--- SCRIPT DE INSTALACION DE BASE DE DATOS
--- ============================================
-
 DROP DATABASE IF EXISTS freelink_db;
 
 CREATE DATABASE freelink_db
@@ -291,15 +285,6 @@ END //
 
 DELIMITER ;
 
-
-
-
-
-
-
--- DICCIONARIO DE DATOS: cada COMMENT describe propósito, dominio y restricciones.
--- Las tablas PRODUCTOS, SERVICIOS y MENSAJES se mantienen para desarrollo futuro;
--- todavía no tienen operaciones PHP persistentes en esta versión.
 ALTER TABLE USUARIOS
  MODIFY id_usuario INT AUTO_INCREMENT COMMENT 'PK; identificador positivo autogenerado',
  MODIFY nombre VARCHAR(100) NOT NULL COMMENT 'Nombre visible; 1 a 100 caracteres, obligatorio',

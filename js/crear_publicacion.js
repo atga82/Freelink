@@ -224,7 +224,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
-        // El navegador envia el formulario a crear_publicacion.php
+        // se envia el formulario a crear_publicacion.php
         const botonPublicar = formulario.querySelector(
             'button[type="submit"]'
         );

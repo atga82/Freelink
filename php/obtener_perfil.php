@@ -4,7 +4,6 @@ header('Content-Type: application/json; charset=utf-8');
 require_once __DIR__ . '/sesion.php';
 require_once __DIR__ . '/conexion.php';
 
-// Liberar resultados pendientes de un CALL.
 function limpiarResultados($stmt) {
 
     while ($stmt->more_results()) {
@@ -21,7 +20,6 @@ function limpiarResultados($stmt) {
     }
 }
 
-// Comprobar que exista una sesión iniciada.
 if (!isset($_SESSION['user_id'])) {
     http_response_code(401);
 
@@ -36,8 +34,6 @@ if (!isset($_SESSION['user_id'])) {
 try {
 
     $idUsuario = (int) $_SESSION['user_id'];
-
-    // 1. CONSULTAR PERFIL COMPLETO
 
     $sql = "CALL sp_obtener_perfil_completo(?)";
 
@@ -54,7 +50,7 @@ try {
 
     $stmt->close();
 
-    // Comprobar que se haya encontrado el usuario.
+    // Comprobamos que se haya encontrado el usuario.
     if (!$usuario) {
         http_response_code(404);
 
@@ -66,7 +62,6 @@ try {
         exit;
     }
 
-    // 2. CONSULTAR INTERESES DEL USUARIO
 
     $sqlIntereses = "CALL sp_obtener_intereses_usuario(?)";
 
@@ -89,7 +84,6 @@ try {
     $stmtIntereses->close();
 
 
-    // 3. CONVERTIR FOTOGRAFÍA BLOB A BASE64
 
     $foto = null;
 
@@ -110,8 +104,6 @@ try {
                     base64_encode($usuario['foto_perfil']);
         }
     }
-
-    // 4. DEVOLVER INFORMACIÓN EN JSON
 
     echo json_encode([
         'success' => true,

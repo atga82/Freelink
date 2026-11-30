@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    // Elementos del formulario
+    // elementos del formulario
     const loginForm = document.getElementById('loginForm');
     const correo = document.getElementById('correo');
     const password = document.getElementById('password');
@@ -12,10 +12,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const loginBtnText = document.getElementById('loginBtnText');
     const loginSpinner = document.getElementById('loginSpinner');
 
-    // Comprobar que estamos en la página de inicio de sesión.
     if (!loginForm || !correo || !password) return;
 
-    // Mensajes de error de los campos.
     const correoError = correo
         .closest('.mb-4')
         .querySelector('.invalid-feedback');
@@ -24,7 +22,6 @@ document.addEventListener('DOMContentLoaded', () => {
         .closest('.mb-3')
         .querySelector('.invalid-feedback');
 
-    // Mostrar error en un campo.
     function mostrarError(input, mensaje, texto) {
 
         input.classList.add('is-invalid');
@@ -34,7 +31,6 @@ document.addEventListener('DOMContentLoaded', () => {
         mensaje.style.display = 'block';
     }
 
-    // Limpiar error de un campo.
     function limpiarError(input, mensaje) {
 
         input.classList.remove('is-invalid');
@@ -44,14 +40,12 @@ document.addEventListener('DOMContentLoaded', () => {
         mensaje.textContent = '';
     }
 
-    // Mostrar mensaje general.
     function mostrarMensaje(texto, tipo = 'danger') {
 
         loginMessage.className = `alert alert-${tipo}`;
         loginMessage.textContent = texto;
     }
 
-    // Validar correo electrónico.
     function validarCorreo() {
 
         const valor = correo.value.trim();
@@ -75,8 +69,6 @@ document.addEventListener('DOMContentLoaded', () => {
         return true;
     }
 
-    // En el login solamente verificamos que no esté vacío.
-    // La contraseña real se comprueba en PHP con password_verify().
     function validarPassword() {
 
         const valor = password.value;
@@ -98,7 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return true;
     }
 
-    // Validar correo al escribir.
+    // validamos correo al escribir.
     correo.addEventListener('input', () => {
 
         if (correo.classList.contains('is-invalid')) {
@@ -122,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     password.addEventListener('blur', validarPassword);
 
-    // Mostrar u ocultar contraseña.
+    // Mostrar u ocultar la contraseña
     if (togglePassword) {
 
         togglePassword.addEventListener('click', () => {
@@ -144,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     }
 
-    // Estado visual del botón.
+    // boton
     function cambiarEstadoBoton(cargando) {
 
         if (!loginBtn) return;
@@ -162,7 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Enviar credenciales al servidor.
+    // enviamos las credenciales al servidor
     loginForm.addEventListener('submit', async (event) => {
 
         event.preventDefault();
@@ -217,7 +209,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 'success'
             );
 
-            // Redirigir al feed después de autenticar.
+            // redirigimos al feed 
             window.location.href =
                 resultado.redirect || 'feed.html';
 
@@ -237,7 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     });
 
-    // Recuperación de contraseña.
+    
     if (forgotPassword) {
 
         forgotPassword.addEventListener('click', (event) => {

@@ -4,7 +4,7 @@ header("Content-Type: application/json; charset=utf-8");
 require_once __DIR__ . "/sesion.php";
 require_once __DIR__ . "/conexion.php";
 
-// Comprobar que el usuario inicio sesion.
+
 if (!isset($_SESSION['user_id'])) {
     http_response_code(401);
     echo json_encode([

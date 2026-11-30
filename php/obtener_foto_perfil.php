@@ -3,13 +3,12 @@
 require_once __DIR__ . '/sesion.php';
 require_once __DIR__ . '/conexion.php';
 
-// Verificar sesión.
+
 if (!isset($_SESSION['user_id'])) {
     http_response_code(401);
     exit;
 }
 
-// Obtener el ID del usuario cuya fotografía queremos mostrar.
 $idUsuario = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
 if (!$idUsuario || $idUsuario <= 0) {
@@ -18,8 +17,6 @@ if (!$idUsuario || $idUsuario <= 0) {
 }
 
 try {
-
-    // Consultar fotografía mediante procedimiento almacenado.
     $sql = "CALL sp_obtener_foto_perfil(?)";
 
     $stmt = $conexion->prepare($sql);
@@ -31,7 +28,6 @@ try {
 
     $resultado->free();
 
-    // Limpiar posibles resultados adicionales del CALL.
     while ($stmt->more_results()) {
 
         if (!$stmt->next_result()) {
@@ -47,13 +43,12 @@ try {
 
     $stmt->close();
 
-    // Comprobar que exista una fotografía.
+    // Comprobamos que exista una foto
     if (!$usuario || empty($usuario['foto_perfil'])) {
         http_response_code(404);
         exit;
     }
 
-    // Identificar el tipo MIME real de la imagen.
     $finfo = new finfo(FILEINFO_MIME_TYPE);
     $mime = $finfo->buffer($usuario['foto_perfil']);
 
@@ -68,7 +63,7 @@ try {
         exit;
     }
 
-    // Devolver la imagen directamente al navegador.
+    // Devolvemos la imagen al navegador.
     header('Content-Type: ' . $mime);
     header('X-Content-Type-Options: nosniff');
     header('Cache-Control: private, max-age=3600');

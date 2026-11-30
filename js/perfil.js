@@ -2,7 +2,7 @@ function iniciarPerfil() {
 
     console.log('PERFIL.JS SE ESTÁ EJECUTANDO');
 
-    // Elementos del perfil.
+    // los lementos del perfil.
     const nombrePerfil = document.getElementById('profileDisplayName');
     const tipoPerfil = document.getElementById('profileUserType');
     const correoPerfil = document.getElementById('profileEmail');
@@ -44,7 +44,7 @@ function iniciarPerfil() {
     const mensajeBiografiaVacia =
         'Este usuario todavía no ha agregado una descripción.';
 
-    // Obtener iniciales del nombre.
+    // Obtenemos las iniciales del nombre
     function obtenerIniciales(nombre) {
 
         return (nombre || 'Usuario')
@@ -55,7 +55,6 @@ function iniciarPerfil() {
             .join('') || 'U';
     }
 
-    // Mostrar mensajes dentro del contenedor de publicaciones.
     function mostrarMensajePublicaciones(mensaje) {
 
         if (!contenedorPublicaciones) {
@@ -70,7 +69,6 @@ function iniciarPerfil() {
         contenedorPublicaciones.replaceChildren(elemento);
     }
 
-    // Crear una publicación en el perfil.
     function crearTarjetaPublicacion(publicacion) {
 
         const tarjeta = document.createElement('article');
@@ -79,7 +77,6 @@ function iniciarPerfil() {
         const contenido = document.createElement('div');
         contenido.className = 'publicacion-perfil-contenido';
 
-        // Texto de la publicación.
         if (publicacion.contenido) {
 
             const texto = document.createElement('p');
@@ -90,7 +87,7 @@ function iniciarPerfil() {
             contenido.appendChild(texto);
         }
 
-        // Imagen o video almacenado en MySQL.
+        // la imagen o video almacenado
         if (
             publicacion.tiene_multimedia &&
             publicacion.url_multimedia
@@ -153,7 +150,7 @@ function iniciarPerfil() {
             }
         }
 
-        // Fecha de publicación.
+        // la fecha de publicacion
         const fecha = document.createElement('small');
 
         fecha.className = 'publicacion-perfil-fecha';
@@ -183,7 +180,7 @@ function iniciarPerfil() {
         return tarjeta;
     }
 
-    // Consultar las publicaciones del usuario autenticado.
+    // Consultamos las publicaciones del usuario autenticado
     async function cargarPublicacionesUsuario() {
 
         if (!contenedorPublicaciones) {
@@ -228,7 +225,7 @@ function iniciarPerfil() {
                 );
             }
 
-            // Actualizar contador.
+            // Actualizamos el contador
             if (contadorPublicaciones) {
                 contadorPublicaciones.textContent =
                     publicaciones.length;
@@ -236,7 +233,6 @@ function iniciarPerfil() {
 
             contenedorPublicaciones.replaceChildren();
 
-            // El usuario todavía no tiene publicaciones.
             if (publicaciones.length === 0) {
 
                 mostrarMensajePublicaciones(
@@ -246,7 +242,7 @@ function iniciarPerfil() {
                 return;
             }
 
-            // Mostrar publicaciones más recientes primero.
+            // mostramos publicaciones mas recientes primero
             publicaciones.forEach(publicacion => {
 
                 const tarjeta =
@@ -275,7 +271,7 @@ function iniciarPerfil() {
         }
     }
 
-    // Cambiar fotografía de perfil.
+    // aqui se puede cambiar la foto de perfil
     if (botonEditarFoto && inputFoto) {
 
         botonEditarFoto.addEventListener('click', () => {
@@ -399,7 +395,7 @@ function iniciarPerfil() {
         });
     }
 
-    // Cambiar portada sin modificar la fotografía ni los demás datos del perfil.
+    // aqui se cambia la imagen de portada
     if (botonEditarPortada && inputPortada && portadaPerfil) {
         botonEditarPortada.addEventListener('click', () => inputPortada.click());
         inputPortada.addEventListener('change', async () => {
@@ -431,7 +427,7 @@ function iniciarPerfil() {
         });
     }
 
-    // Cargar datos del usuario de la sesión.
+    // se cargan los datos del suuario
     async function cargarPerfilUsuario() {
 
         try {
@@ -471,32 +467,27 @@ function iniciarPerfil() {
                     .catch(error => console.warn('No se pudo comprobar la portada:', error));
             }
 
-            // Mostrar nombre.
             if (nombrePerfil) {
                 nombrePerfil.textContent =
                     usuario.nombre || 'Usuario de FreeLink';
             }
 
-            // Mostrar tipo de usuario.
             if (tipoPerfil) {
                 tipoPerfil.textContent =
                     tiposUsuario[usuario.tipo_usuario] ||
                     'Tipo de usuario no disponible';
             }
 
-            // Mostrar correo.
             if (correoPerfil) {
                 correoPerfil.textContent =
                     usuario.correo || 'Correo no disponible';
             }
 
-            // Mostrar biografía.
             if (biografiaPerfil) {
                 biografiaPerfil.textContent =
                     usuario.biografia || mensajeBiografiaVacia;
             }
 
-            // Mostrar foto o iniciales.
             if (fotoPerfil) {
 
                 if (usuario.foto_perfil) {
@@ -530,7 +521,7 @@ function iniciarPerfil() {
                 campoBiografia.value = usuario.biografia || '';
             }
 
-            // Mostrar áreas de interés.
+            // Mostramos las areas de interes
             if (contenedorIntereses) {
 
                 contenedorIntereses.replaceChildren();
@@ -626,7 +617,7 @@ function iniciarPerfil() {
         });
     });
 
-    // Modal para editar perfil.
+    //editar perfil.
     const modalElemento =
         document.getElementById('editProfileModal');
 
@@ -665,7 +656,7 @@ function iniciarPerfil() {
             });
         });
 
-        // Guardar cambios en MySQL.
+        // guardamos los cambios en MySQL
         formulario.addEventListener('submit', async evento => {
 
             evento.preventDefault();
@@ -725,7 +716,7 @@ function iniciarPerfil() {
                     );
                 }
 
-                // Actualizar la interfaz después de guardar.
+                // Actualizamos la interfaz despues de guardar.
                 if (nombrePerfil) {
                     nombrePerfil.textContent =
                         datos.usuario.nombre;
@@ -773,7 +764,7 @@ function iniciarPerfil() {
         );
     }
 
-    // Iniciar cargas independientes.
+    // Iniciamos las cargas independientes
     cargarPerfilUsuario();
     cargarPublicacionesUsuario();
 }

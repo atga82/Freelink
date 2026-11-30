@@ -1,6 +1,4 @@
--- FreeLink / Parte B: todas las operaciones de publicaciones por procedimientos almacenados.
--- Compatible con MySQL 8; ejecutar DESPUES de freelink_db.sql o su migracion.
--- No borra tablas ni registros. NO ejecutar freelink_db.sql en una base con datos.
+
 USE freelink_db;
 
 DELIMITER $$
