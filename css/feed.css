@@ -30,7 +30,7 @@
 .filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .filter-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border: 1px solid #ddd5f1; border-radius: 9px; background: var(--feed-surface); color: var(--feed-primary); font-size: 13px; font-weight: 700; }
 .filter-btn:hover, .filter-btn.active { background: var(--feed-primary); border-color: var(--feed-primary); color: white; }
-.feed-layout { display: grid; grid-template-columns: minmax(0, 700px) 285px; justify-content: center; align-items: start; gap: 24px; }
+.feed-layout { display: grid; grid-template-columns: minmax(0, 700px); justify-content: center; align-items: start; gap: 24px; }
 .posts-column, .feed-sidebar { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 .post-card, .sidebar-card { overflow: hidden; border: 1px solid var(--feed-border); border-radius: 16px; background: var(--feed-surface); box-shadow: var(--feed-shadow); }
 .post-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px 12px; }

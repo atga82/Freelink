@@ -1,12 +1,5 @@
-const sugerencias = [
-  { nombre: 'Ana Castillo', iniciales: 'AC', profesion: 'Diseñadora', avatar: 'purple' },
-  { nombre: 'Roberto Morales', iniciales: 'RM', profesion: 'Programador', avatar: 'orange' },
-  { nombre: 'Carla López', iniciales: 'CL', profesion: 'Ilustradora', avatar: 'pink' }
-];
-
 const postsContainer = document.querySelector('#postsContainer');
 let usuarioActual = null;
-const suggestionsContainer = document.querySelector('#suggestionsContainer');
 let publicaciones = [];
 let filtroActual = 'all';
 
@@ -209,10 +202,6 @@ function renderizarPublicaciones() {
         : '<p class="empty-state">No hay publicaciones para este filtro.</p>';
 } 
 
-function renderizarSugerencias() {
-  suggestionsContainer.innerHTML = sugerencias.map(persona => `<div class="suggestion"><span class="suggestion-avatar avatar-${persona.avatar}">${persona.iniciales}</span><div class="suggestion-info"><strong>${persona.nombre}</strong><span>${persona.profesion}</span></div><button type="button" class="follow-btn">Seguir</button></div>`).join('');
-}
-
 document.querySelector('.filters').addEventListener('click', event => {
   const boton = event.target.closest('[data-filter]');
   if (!boton) return;
@@ -259,17 +248,8 @@ postsContainer.addEventListener('submit', async event => {
   } catch (e) { alert(e.message); boton.disabled = false; }
 });
 
-suggestionsContainer.addEventListener('click', event => {
-  const boton = event.target.closest('.follow-btn');
-  if (!boton) return;
-  const siguiendo = boton.classList.toggle('following');
-  boton.textContent = siguiendo ? 'Siguiendo' : 'Seguir';
-});
-
 console.log("FEED.JS ACTUALIZADO");
 console.log("PRUEBA DE ARCHIVO NUEVO 12345");
-
-renderizarSugerencias();
 
 fetch('../php/obtener_perfil.php', {credentials:'same-origin'})
   .then(r => r.ok ? r.json() : null)

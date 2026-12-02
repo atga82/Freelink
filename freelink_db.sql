@@ -228,61 +228,6 @@ BEGIN
 
 END //
 
-
-DROP PROCEDURE IF EXISTS sp_actualizar_usuario//
-
-CREATE PROCEDURE sp_actualizar_usuario(
-    IN p_id_usuario INT,
-    IN p_nombre VARCHAR(100),
-    IN p_correo VARCHAR(150),
-    IN p_biografia TEXT,
-    IN p_estado VARCHAR(50)
-)
-BEGIN
-
-    IF NOT EXISTS (
-        SELECT 1
-        FROM USUARIOS
-        WHERE id_usuario = p_id_usuario
-    ) THEN
-
-        SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'El usuario especificado no existe.';
-
-    ELSE
-
-        UPDATE USUARIOS
-        SET
-            nombre = p_nombre,
-            correo = p_correo,
-            biografia = p_biografia,
-            estado = p_estado
-        WHERE id_usuario = p_id_usuario;
-
-    END IF;
-
-END //
-
-
-DROP PROCEDURE IF EXISTS sp_consultar_usuario//
-
-CREATE PROCEDURE sp_consultar_usuario(
-    IN p_id_usuario INT
-)
-BEGIN
-
-    SELECT
-        id_usuario,
-        nombre,
-        correo,
-        biografia,
-        fecha_registro,
-        estado
-    FROM USUARIOS
-    WHERE id_usuario = p_id_usuario;
-
-END //
-
 DELIMITER ;
 
 ALTER TABLE USUARIOS

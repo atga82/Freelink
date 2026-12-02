@@ -6,8 +6,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const password = document.getElementById('password');
     const togglePassword = document.getElementById('togglePassword');
     const loginMessage = document.getElementById('loginMessage');
-    const forgotPassword = document.getElementById('forgotPassword');
-
     const loginBtn = document.getElementById('loginBtn');
     const loginBtnText = document.getElementById('loginBtnText');
     const loginSpinner = document.getElementById('loginSpinner');
@@ -228,22 +226,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
     });
-
-    
-    if (forgotPassword) {
-
-        forgotPassword.addEventListener('click', (event) => {
-
-            event.preventDefault();
-
-            mostrarMensaje(
-                'La recuperación de contraseña todavía no está implementada.',
-                'info'
-            );
-
-        });
-
-    }
 
 });
  
