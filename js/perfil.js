@@ -427,7 +427,7 @@ function iniciarPerfil() {
         });
     }
 
-    // se cargan los datos del suuario
+    // se cargan los datos del usuario
     async function cargarPerfilUsuario() {
 
         try {

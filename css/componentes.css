@@ -19,6 +19,17 @@
     border-bottom: 1px solid #e8e4f1;
 }
 
+.profile-avatar-container {
+    position: relative;
+
+    width: 36px;
+    height: 36px;
+
+    flex-shrink: 0;
+
+    display: block;
+}
+
 /* logo */
 .freelink-header .logo {
     flex-shrink: 0;
@@ -99,13 +110,6 @@
     font-weight: 800;
 }
 
-/* Iniciales como alternativa cuando no hay fotografía */
-.profile-avatar-container .profile-avatar {
-    position: absolute;
-    top: 0;
-    left: 0;
-}
-
 /* Ocultar correctamente los elementos con hidden */
 .profile-avatar-container .profile-avatar[hidden],
 .profile-avatar-img[hidden] {
@@ -124,12 +128,6 @@
 .profile-avatar-img[hidden] {
     display: none !important;
 }
-
-.profile-avatar-container .profile-avatar {
-    position: absolute;
-    top: 0;
-    left: 0;
-} 
 
 /* Visitantes */
 

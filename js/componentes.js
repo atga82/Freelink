@@ -33,7 +33,43 @@ document.addEventListener('DOMContentLoaded', async () => {
         )
     ]);
 
-    //actualizamos el año del footer
+        // Cerrar sesion
+    const enlaceCerrarSesion = document.getElementById('cerrarSesion');
+
+    if (enlaceCerrarSesion) {
+
+        enlaceCerrarSesion.addEventListener('click', async (event) => {
+
+            event.preventDefault();
+
+            try {
+
+                const respuesta = await fetch('../php/cerrar_sesion.php', {
+                    method: 'POST',
+                    credentials: 'same-origin'
+                });
+
+                const datos = await respuesta.json();
+
+                if (!respuesta.ok || !datos.success) {
+                    throw new Error('No se pudo cerrar la sesión.');
+                }
+
+                // Redirigir al inicio
+                window.location.href = '../index.html';
+
+            } catch (error) {
+
+                console.error('Error al cerrar sesión:', error);
+                alert('No se pudo cerrar la sesión. Inténtalo nuevamente.');
+
+            }
+
+        });
+
+    }
+
+    //actualizamos año del footer
     const footerYear = document.getElementById('footerYear');
 
     if (footerYear) {

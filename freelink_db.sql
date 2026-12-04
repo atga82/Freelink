@@ -56,64 +56,6 @@ CREATE TABLE PUBLICACIONES (
         ON DELETE CASCADE
 );
 
-CREATE TABLE PRODUCTOS (
-    id_producto INT AUTO_INCREMENT PRIMARY KEY,
-    id_usuario INT NOT NULL,
-    id_categoria INT NOT NULL,
-    nombre VARCHAR(100) NOT NULL,
-    precio DECIMAL(10,2) NOT NULL,
-    stock INT NOT NULL DEFAULT 0,
-    estado VARCHAR(50) DEFAULT 'disponible',
-
-    CONSTRAINT fk_prod_usuario
-        FOREIGN KEY (id_usuario)
-        REFERENCES USUARIOS(id_usuario)
-        ON DELETE CASCADE,
-
-    CONSTRAINT fk_prod_categoria
-        FOREIGN KEY (id_categoria)
-        REFERENCES CATEGORIAS(id_categoria)
-        ON DELETE CASCADE
-);
-
-CREATE TABLE SERVICIOS (
-    id_servicio INT AUTO_INCREMENT PRIMARY KEY,
-    id_usuario INT NOT NULL,
-    id_categoria INT NOT NULL,
-    nombre VARCHAR(100) NOT NULL,
-    precio_base DECIMAL(10,2) NOT NULL,
-    estado VARCHAR(50) DEFAULT 'activo',
-
-    CONSTRAINT fk_serv_usuario
-        FOREIGN KEY (id_usuario)
-        REFERENCES USUARIOS(id_usuario)
-        ON DELETE CASCADE,
-
-    CONSTRAINT fk_serv_categoria
-        FOREIGN KEY (id_categoria)
-        REFERENCES CATEGORIAS(id_categoria)
-        ON DELETE CASCADE
-);
-
-CREATE TABLE MENSAJES (
-    id_mensaje INT AUTO_INCREMENT PRIMARY KEY,
-    id_emisor INT NOT NULL,
-    id_receptor INT NOT NULL,
-    contenido TEXT NOT NULL,
-    fecha_envio DATETIME DEFAULT CURRENT_TIMESTAMP,
-    leido BOOLEAN DEFAULT FALSE,
-
-    CONSTRAINT fk_msg_emisor
-        FOREIGN KEY (id_emisor)
-        REFERENCES USUARIOS(id_usuario)
-        ON DELETE CASCADE,
-
-    CONSTRAINT fk_msg_receptor
-        FOREIGN KEY (id_receptor)
-        REFERENCES USUARIOS(id_usuario)
-        ON DELETE CASCADE
-);
-
 CREATE TABLE USUARIO_INTERESES (
     id_usuario INT NOT NULL,
     interes VARCHAR(30) NOT NULL,

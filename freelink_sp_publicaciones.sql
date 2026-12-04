@@ -74,18 +74,6 @@ BEGIN
 END$$
 
 DROP PROCEDURE IF EXISTS sp_listar_publicaciones_activas$$
-CREATE PROCEDURE sp_listar_publicaciones_activas()
-BEGIN
-    SELECT p.id_publicacion, p.id_usuario, u.nombre,
-           p.tipo_contenido, p.contenido, p.nombre_archivo,
-           p.mime_type, p.fecha_publicacion,
-           CASE WHEN p.multimedia IS NOT NULL AND OCTET_LENGTH(p.multimedia) > 0
-                THEN 1 ELSE 0 END AS tiene_multimedia
-    FROM PUBLICACIONES p
-    INNER JOIN USUARIOS u ON u.id_usuario = p.id_usuario
-    WHERE p.estado = 'activo'
-    ORDER BY p.fecha_publicacion DESC, p.id_publicacion DESC;
-END$$
 
 DROP PROCEDURE IF EXISTS sp_listar_publicaciones_usuario$$
 CREATE PROCEDURE sp_listar_publicaciones_usuario(IN p_id_usuario INT)
@@ -101,3 +89,6 @@ BEGIN
     ORDER BY p.fecha_publicacion DESC, p.id_publicacion DESC;
 END$$
 DELIMITER ;
+
+USE freelink_db;
+select * from publicaciones;
